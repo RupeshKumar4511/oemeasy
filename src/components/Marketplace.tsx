@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { getProductSVG } from "@/lib/art";
 
-import {seedProducts} from "@/lib/products"; // mockdata for development
+// import {seedProducts} from "@/lib/products"; // mockdata for development
 
 export type Product = {
   id: string; title: string; mpn: string; brand: string; category: string; condition: string; buyingFormat: string;
@@ -28,7 +28,7 @@ const Art = ({ type, category }: { type: string; category: string }) => (
 );
 
 export default function Marketplace({ initial }: { initial: Product[] }) {
-  const [products, setProducts] = useState<Product[]>(seedProducts);
+  const [products, setProducts] = useState<Product[]>(initial);
   const [cart, setCart] = useState<{ productId: string; qty: number }[]>([]);
   const [watchlist, setWatchlist] = useState<string[]>(() => initial.filter((p) => ["6ES7214-1AG40-0XB0", "FLUKE-87-5"].includes(p.mpn)).map((p) => p.id));
   const [currency, setCurrency] = useState<"USD" | "INR">("USD");
